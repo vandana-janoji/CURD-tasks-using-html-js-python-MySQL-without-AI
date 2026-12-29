@@ -1,0 +1,13 @@
+CREATE DATABASE IF NOT EXISTS `crud python`
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE `crud python`;
+
+CREATE TABLE IF NOT EXISTS users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    firstname VARCHAR(100) NOT NULL,
+    lastname VARCHAR(100) NOT NULL,
+    emailId VARCHAR(254) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL
+);
