@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>User Manager</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="User Manager home">
+        <span class="brand-mark" aria-hidden="true">U</span>
+        <span>User Manager</span>
+      </a>
+      <nav aria-label="Page navigation">
+        <a href="#users">Users</a>
+        <a class="nav-add" href="#user-form">Add user</a>
+      </nav>
+    </header>
+
+    <main class="page">
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">DIRECTORY</p>
+          <h1 id="page-title">Manage your users</h1>
+          <p class="intro-copy">Add, update, and organize user records in one place.</p>
+        </div>
+        <a class="button button-primary intro-button" href="#user-form">＋ Add a user</a>
+      </section>
+
+      <section id="user-form" class="panel form-panel" aria-labelledby="form-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">USER DETAILS</p>
+            <h2 id="form-title">Add a user</h2>
+          </div>
+          <span class="step-badge" aria-hidden="true">01</span>
+        </div>
+
+        <form id="user-form-element">
+          <input id="user-id" name="id" type="hidden">
+          <div class="form-grid">
+            <label>
+              First name
+              <input id="firstname" name="firstname" type="text" autocomplete="given-name" maxlength="100" placeholder="e.g. Asha" required>
+            </label>
+            <label>
+              Last name
+              <input id="lastname" name="lastname" type="text" autocomplete="family-name" maxlength="100" placeholder="e.g. Shah" required>
+            </label>
+            <label class="full-width">
+              Email address
+              <input id="emailId" name="emailId" type="email" autocomplete="email" maxlength="254" placeholder="name@example.com" required>
+            </label>
+            <label class="full-width">
+              Password <span id="password-hint" class="label-hint">At least 8 characters</span>
+              <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="Enter a password" required>
+            </label>
+          </div>
+          <p id="form-error" class="message message-error" role="alert" hidden></p>
+          <div class="form-actions">
+            <button id="cancel-edit" class="button button-quiet" type="button" hidden>Cancel edit</button>
+            <button id="submit-button" class="button button-primary" type="submit">Add user <span aria-hidden="true">→</span></button>
+          </div>
+        </form>
+      </section>
+
+      <section id="users" class="panel users-panel" aria-labelledby="users-title">
+        <div class="section-heading list-heading">
+          <div>
+            <p class="eyebrow">YOUR DIRECTORY</p>
+            <h2 id="users-title">Users <span id="user-count" class="count-badge">0</span></h2>
+          </div>
+          <label class="search-box">
+            <span class="visually-hidden">Search users</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg>
+            <input id="search" type="search" placeholder="Search users" autocomplete="off">
+          </label>
+        </div>
+
+        <p id="page-message" class="message" role="status" hidden></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Email address</th>
+                <th scope="col" class="actions-heading">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="users-list"></tbody>
+          </table>
+          <div id="empty-state" class="empty-state">
+            <span class="empty-icon" aria-hidden="true">◎</span>
+            <h3>No users yet</h3>
+            <p>Add your first user with the form above.</p>
+            <a href="#user-form">Add a user <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+      <footer>Simple user management, all on one page.</footer>
+    </main>
+  </body>
+</html>
