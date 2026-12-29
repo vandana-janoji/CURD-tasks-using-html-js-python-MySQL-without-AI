@@ -1,0 +1,1 @@
+# CURD-tasks-using-html-js-python-MySQL-without-AI
