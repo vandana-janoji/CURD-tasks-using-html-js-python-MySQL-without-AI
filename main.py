@@ -225,3 +225,5 @@ def delete_user(user_id: int):
             cursor.close()
     finally:
         connection.close()
+
+
